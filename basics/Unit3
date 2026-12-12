@@ -1,0 +1,318 @@
+Unit 3
+1. Display Array Elements and Their Memory Addresses
+Problem Statement
+Write a C program to accept elements of integer, float, and character arrays from the user and
+display the value and corresponding memory address of each array element.
+Program
+#include <stdio.h>
+int main()
+{
+int intArray[3];
+float floatArray[3];
+char charArray[3];
+int i;
+printf("Enter 3 integer elements:\n");
+for (i = 0; i < 3; i++)
+{
+scanf("%d", &intArray[i]);
+}
+printf("\nEnter 3 float elements:\n");
+for (i = 0; i < 3; i++)
+{
+scanf("%f", &floatArray[i]);
+}
+printf("\nEnter 3 character elements:\n");
+for (i = 0; i < 3; i++)
+{
+scanf(" %c", &charArray[i]);
+}
+printf("\nInteger Array:\n");
+for (i = 0; i < 3; i++)
+{
+printf("Value = %d, Address = %p\n",
+intArray[i], (void *)&intArray[i]);
+}
+printf("\nFloat Array:\n");
+for (i = 0; i < 3; i++)
+{
+printf("Value = %.2f, Address = %p\n",
+floatArray[i], (void *)&floatArray[i]);
+}
+printf("\nCharacter Array:\n");
+for (i = 0; i < 3; i++)
+{
+printf("Value = %c, Address = %p\n",
+charArray[i], (void *)&charArray[i]);
+}
+return 0;
+}
+Output
+Enter 3 integer elements:
+10
+20
+30
+Enter 3 float elements:
+1.5
+2.5
+3.5
+Enter 3 character elements:
+A
+B
+C
+Integer Array:
+Value = 10, Address = 0x7ffd1230
+Value = 20, Address = 0x7ffd1234
+Value = 30, Address = 0x7ffd1238
+Float Array:
+Value = 1.50, Address = 0x7ffd1240
+Value = 2.50, Address = 0x7ffd1244
+Value = 3.50, Address = 0x7ffd1248
+Character Array:
+Value = A, Address = 0x7ffd1250
+Value = B, Address = 0x7ffd1251
+Value = C, Address = 0x7ffd1252
+Note: Memory addresses will be different each time the program is executed.
+2. Sum of Elements of a One-Dimensional Array
+Problem Statement
+Write a C program to accept the elements of a one-dimensional array and calculate the sum of
+all its elements.
+Program
+#include <stdio.h>
+int main()
+{
+int arr[100];
+int n;
+int i;
+int sum = 0;
+printf("Enter the number of elements: ");
+scanf("%d", &n);
+printf("Enter %d elements:\n", n);
+for (i = 0; i < n; i++)
+{
+scanf("%d", &arr[i]);
+sum = sum + arr[i];
+}
+printf("Sum of array elements = %d\n", sum);
+return 0;
+}
+Output
+Enter the number of elements: 5
+Enter 5 elements:
+10
+20
+30
+40
+50
+Sum of array elements = 150
+3. Addition of Two Matrices
+Problem Statement
+Write a C program to read two matrices of the same order, perform matrix addition, and display
+the resultant matrix using a two-dimensional array.
+Program
+#include <stdio.h>
+int main()
+{
+int a[10][10];
+int b[10][10];
+int sum[10][10];
+int rows, columns;
+int i, j;
+printf("Enter number of rows: ");
+scanf("%d", &rows);
+printf("Enter number of columns: ");
+scanf("%d", &columns);
+printf("\nEnter elements of first matrix:\n");
+for (i = 0; i < rows; i++)
+{
+for (j = 0; j < columns; j++)
+{
+scanf("%d", &a[i][j]);
+}
+}
+printf("\nEnter elements of second matrix:\n");
+for (i = 0; i < rows; i++)
+{
+for (j = 0; j < columns; j++)
+{
+scanf("%d", &b[i][j]);
+}
+}
+for (i = 0; i < rows; i++)
+{
+for (j = 0; j < columns; j++)
+{
+sum[i][j] = a[i][j] + b[i][j];
+}
+}
+printf("\nResultant Matrix after Addition:\n");
+for (i = 0; i < rows; i++)
+{
+for (j = 0; j < columns; j++)
+{
+printf("%d\t", sum[i][j]);
+}
+printf("\n");
+}
+return 0;
+}
+Output
+Enter number of rows: 2
+Enter number of columns: 2
+Enter elements of first matrix:
+1
+2
+3
+4
+Enter elements of second matrix:
+5
+6
+7
+8
+Resultant Matrix after Addition:
+6 8
+10 12
+4. Factorial Using a User-Defined Function
+Problem Statement
+Write a C program to find the factorial of a given number using a user-defined function.
+Program
+#include <stdio.h>
+long int factorial(int n)
+{
+int i;
+long int fact = 1;
+for (i = 1; i <= n; i++)
+{
+fact = fact * i;
+}
+return fact;
+}
+int main()
+{
+int num;
+long int result;
+printf("Enter a number: ");
+scanf("%d", &num);
+result = factorial(num);
+printf("Factorial of %d = %ld\n", num, result);
+return 0;
+}
+Output
+Enter a number: 5
+Factorial of 5 = 120
+5. Area of a Triangle Using Four Types of User-Defined Functions
+Problem Statement
+Write a C program to calculate the area of a triangle by implementing the following four types
+of user-defined functions:
+1. No Arguments, No Return Value
+2. Arguments, No Return Value
+3. No Arguments, Returns a Value
+4. Arguments, Returns a Value
+Formula
+𝐴 =
+1
+2 8. 0
+( ) 6. 0
+( ) = 24. 00
+𝑏
+𝑏
+ℎ
+ℎ
+b = 8.0h = 6.0
+Give feedback
+The area of a triangle is:
+Area = ½ × Base × Height
+5.1 No Arguments, No Return Value
+Program
+#include <stdio.h>
+void area()
+{
+float base, height, result;
+printf("Enter base: ");
+scanf("%f", &base);
+printf("Enter height: ");
+scanf("%f", &height);
+result = 0.5 * base * height;
+printf("Area of triangle = %.2f\n", result);
+}
+int main()
+{
+area();
+return 0;
+}
+Output
+Enter base: 10
+Enter height: 5
+Area of triangle = 25.00
+5.2 Arguments, No Return Value
+Program
+#include <stdio.h>
+void area(float base, float height)
+{
+float result;
+result = 0.5 * base * height;
+printf("Area of triangle = %.2f\n", result);
+}
+int main()
+{
+float base, height;
+printf("Enter base: ");
+scanf("%f", &base);
+printf("Enter height: ");
+scanf("%f", &height);
+area(base, height);
+return 0;
+}
+Output
+Enter base: 12
+Enter height: 8
+Area of triangle = 48.00
+5.3 No Arguments, Returns a Value
+Program
+#include <stdio.h>
+float area()
+{
+float base, height;
+float result;
+printf("Enter base: ");
+scanf("%f", &base);
+printf("Enter height: ");
+scanf("%f", &height);
+result = 0.5 * base * height;
+return result;
+}
+int main()
+{
+float result;
+result = area();
+printf("Area of triangle = %.2f\n", result);
+return 0;
+}
+Output
+Enter base: 15
+Enter height: 6
+Area of triangle = 45.00
+5.4 Arguments, Returns a Value
+Program
+#include <stdio.h>
+float area(float base, float height)
+{
+float result;
+result = 0.5 * base * height;
+return result;
+}
+int main()
+{
+float base, height;
+float result;
+printf("Enter base: ");
+scanf("%f", &base);
+printf("Enter height: ");
+scanf("%f", &height);
+result = area(base, height);
+printf("Area of triangle = %.2f\n", result);
+return 0;
+}
+Output
+Enter base: 20
+Enter height: 10
+Area of triangle = 100.00
